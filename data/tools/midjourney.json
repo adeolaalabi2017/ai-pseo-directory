@@ -1,0 +1,40 @@
+{
+  "id": "midjourney",
+  "name": "Midjourney",
+  "slug": "midjourney",
+  "vendor": "Midjourney Inc.",
+  "category": "image-generation",
+  "tagline": "High-craft AI image generation via the web app and Discord; no official public API.",
+  "description": "Midjourney generates stylized images from text prompts, with reference systems for consistent characters and styles. It runs in the browser and Discord; there is no official public API.",
+  "website": "https://www.midjourney.com",
+  "pricing": {
+    "model": "subscription",
+    "entry_price_usd": 10,
+    "entry_plan_name": "Basic",
+    "free_tier": false,
+    "notes": "Free trial availability comes and goes - verify before publishing."
+  },
+  "features": [
+    "Style and character references for consistency",
+    "Web editor with inpainting and outpainting",
+    "Moodboards and personalization profiles",
+    "Large community gallery and prompting culture"
+  ],
+  "use_cases": ["Concept art and moodboards", "Marketing and social visuals", "Character consistency across images", "Editorial illustration"],
+  "platforms": [
+    { "os": "web", "supported": true, "method": "web-app", "notes": "Full workflow in the browser" },
+    { "os": "discord", "supported": true, "method": "web-app", "notes": "Original interface; works on any OS with Discord" }
+  ],
+  "integrations": ["Discord"],
+  "api_available": false,
+  "ratings": { "g2": null, "capterra": null, "source_verified_date": null },
+  "affiliate": {
+    "has_program": false,
+    "network": null,
+    "commission_note": "No official affiliate program at data-entry time - verify.",
+    "link": null
+  },
+  "logo": null,
+  "sources": ["https://www.midjourney.com/", "https://docs.midjourney.com/"],
+  "last_verified": "2026-12-03"
+}

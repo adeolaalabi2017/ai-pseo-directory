@@ -1,0 +1,42 @@
+{
+  "id": "perplexity-ai",
+  "name": "Perplexity",
+  "slug": "perplexity",
+  "vendor": "Perplexity AI",
+  "category": "ai-search",
+  "tagline": "Answer engine with inline citations; the fastest way to research with sources.",
+  "description": "Perplexity is an answer engine: every response ships with inline citations, focus modes tune the sources, and Deep Research produces multi-step reports. Strong fit for research-heavy workflows.",
+  "website": "https://www.perplexity.ai",
+  "pricing": {
+    "model": "freemium",
+    "entry_price_usd": 20,
+    "entry_plan_name": "Pro",
+    "free_tier": true,
+    "notes": "Free tier has limited Pro searches per day. Verify current limits and pricing before publishing."
+  },
+  "features": [
+    "Inline citations on every answer",
+    "Focus modes (academic, social, finance and more)",
+    "Deep Research reports",
+    "Spaces for organized, persistent projects"
+  ],
+  "use_cases": ["Cited research and fact-checking", "Market and competitor scans", "Technical questions with sources", "News monitoring"],
+  "platforms": [
+    { "os": "web", "supported": true, "method": "web-app", "notes": null },
+    { "os": "ios", "supported": true, "method": "native", "notes": null },
+    { "os": "android", "supported": true, "method": "native", "notes": null },
+    { "os": "macos", "supported": true, "method": "native", "notes": "Desktop app - verify current availability before publishing." }
+  ],
+  "integrations": ["Browser extensions", "Sonar API for developers"],
+  "api_available": true,
+  "ratings": { "g2": null, "capterra": null, "source_verified_date": null },
+  "affiliate": {
+    "has_program": false,
+    "network": null,
+    "commission_note": "Referral/credit program historically rather than a cash affiliate - verify current terms.",
+    "link": null
+  },
+  "logo": null,
+  "sources": ["https://www.perplexity.ai/", "https://docs.perplexity.ai/"],
+  "last_verified": "2026-12-03"
+}

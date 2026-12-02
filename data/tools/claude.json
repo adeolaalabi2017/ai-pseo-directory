@@ -1,0 +1,43 @@
+{
+  "id": "anthropic-claude",
+  "name": "Claude",
+  "slug": "claude",
+  "vendor": "Anthropic",
+  "category": "ai-assistant",
+  "tagline": "Anthropic's AI assistant known for long-document analysis, careful writing and strong coding workflows.",
+  "description": "Claude is Anthropic's assistant family, spanning chat, document analysis and coding tools. It is favored for long-context text work, structured writing, and developer workflows like Claude Code.",
+  "website": "https://claude.ai",
+  "pricing": {
+    "model": "freemium",
+    "entry_price_usd": 20,
+    "entry_plan_name": "Pro",
+    "free_tier": true,
+    "notes": "Paid plan unlocks higher usage limits and newest models. Verify current pricing before publishing."
+  },
+  "features": [
+    "Very long-context document analysis",
+    "Artifacts: inline documents, apps and previews",
+    "Projects for persistent context",
+    "Claude Code for terminal-first coding workflows"
+  ],
+  "use_cases": ["Long-form writing and editing", "Codebase work and code review", "Research over large document sets", "Structured data extraction"],
+  "platforms": [
+    { "os": "web", "supported": true, "method": "web-app", "notes": null },
+    { "os": "ios", "supported": true, "method": "native", "notes": null },
+    { "os": "android", "supported": true, "method": "native", "notes": null },
+    { "os": "macos", "supported": true, "method": "native", "notes": "Desktop app available - verify current requirements." },
+    { "os": "windows", "supported": true, "method": "native", "notes": "Desktop app available - verify current requirements." }
+  ],
+  "integrations": ["GitHub", "Zapier", "Slack (Anthropic app)", "MCP connectors"],
+  "api_available": true,
+  "ratings": { "g2": null, "capterra": null, "source_verified_date": null },
+  "affiliate": {
+    "has_program": false,
+    "network": null,
+    "commission_note": "No official affiliate program at data-entry time - verify. Monetize Claude pages with display ads and alternatives routing.",
+    "link": null
+  },
+  "logo": null,
+  "sources": ["https://claude.ai/", "https://www.anthropic.com/pricing", "https://docs.claude.com/"],
+  "last_verified": "2026-12-03"
+}

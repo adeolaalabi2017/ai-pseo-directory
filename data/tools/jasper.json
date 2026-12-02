@@ -1,0 +1,39 @@
+{
+  "id": "jasper",
+  "name": "Jasper",
+  "slug": "jasper",
+  "category": "writing-assistant",
+  "vendor": "Jasper AI",
+  "tagline": "Marketing-focused AI writing platform with brand voice and campaign workflows.",
+  "description": "Jasper is a marketing-oriented AI writing platform: brand voice profiles, campaign templates, team workflows and a browser extension for writing in place. Positioned for teams rather than individual hobbyists.",
+  "website": "https://www.jasper.ai",
+  "pricing": {
+    "model": "subscription",
+    "entry_price_usd": 39,
+    "entry_plan_name": "Creator",
+    "free_tier": false,
+    "notes": "Trial instead of a free tier; verify current pricing before publishing."
+  },
+  "features": [
+    "Brand voice and style guides",
+    "Campaign workflows and marketing templates",
+    "Chrome extension for in-place writing",
+    "Team spaces and permissions"
+  ],
+  "use_cases": ["Blog and landing-page copy", "Campaign content at scale", "Brand-consistent social posts", "Team content operations"],
+  "platforms": [
+    { "os": "web", "supported": true, "method": "web-app", "notes": "Chrome browser extension available" }
+  ],
+  "integrations": ["Chrome extension", "Surfer SEO", "Zapier"],
+  "api_available": true,
+  "ratings": { "g2": null, "capterra": null, "source_verified_date": null },
+  "affiliate": {
+    "has_program": true,
+    "network": "PartnerStack",
+    "commission_note": "Historically ~25-30% recurring for the first 12 months. VERIFY CURRENT TERMS in the partner portal before publishing any rate.",
+    "link": null
+  },
+  "logo": null,
+  "sources": ["https://www.jasper.ai/", "https://www.jasper.ai/pricing"],
+  "last_verified": "2026-12-03"
+}

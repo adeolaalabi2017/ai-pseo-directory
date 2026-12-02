@@ -1,0 +1,40 @@
+{
+  "id": "runway",
+  "name": "Runway",
+  "slug": "runway",
+  "vendor": "Runway AI",
+  "category": "video-generation",
+  "tagline": "Browser-based AI video generation and editing suite with an API for developers.",
+  "description": "Runway is an AI video platform: text-to-video and image-to-video generation, consistency tools for characters and scenes, and an in-browser editing suite. Credit-based pricing and an official API.",
+  "website": "https://runwayml.com",
+  "pricing": {
+    "model": "freemium",
+    "entry_price_usd": 12,
+    "entry_plan_name": "Standard",
+    "free_tier": true,
+    "notes": "One-time free credits on signup; credit-based plans change often - verify before publishing."
+  },
+  "features": [
+    "Text-to-video and image-to-video generation",
+    "Character and scene consistency tools",
+    "In-browser timeline editing",
+    "Motion brush and camera controls",
+    "Official API for pipeline automation"
+  ],
+  "use_cases": ["Short-form video production", "Ad concepting and previz", "Product b-roll generation", "Automated video via API"],
+  "platforms": [
+    { "os": "web", "supported": true, "method": "web-app", "notes": "Entire product is browser-based" }
+  ],
+  "integrations": ["Adobe workflows via export", "API and SDKs"],
+  "api_available": true,
+  "ratings": { "g2": null, "capterra": null, "source_verified_date": null },
+  "affiliate": {
+    "has_program": false,
+    "network": null,
+    "commission_note": "Referral credits historically; not a confirmed cash affiliate program - verify.",
+    "link": null
+  },
+  "logo": null,
+  "sources": ["https://runwayml.com/", "https://docs.dev.runwayml.com/"],
+  "last_verified": "2026-12-03"
+}

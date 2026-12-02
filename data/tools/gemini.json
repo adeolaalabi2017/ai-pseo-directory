@@ -1,0 +1,41 @@
+{
+  "id": "google-gemini",
+  "name": "Gemini",
+  "slug": "gemini",
+  "vendor": "Google",
+  "category": "chatbot",
+  "tagline": "Google's AI assistant across Search, Workspace and Android, with strong multimodal research features.",
+  "description": "Gemini is Google's assistant, woven into Search, Gmail, Docs and Android. Its free tier is among the most generous, and paid access bundles with Google One AI plans.",
+  "website": "https://gemini.google.com",
+  "pricing": {
+    "model": "freemium",
+    "entry_price_usd": 19.99,
+    "entry_plan_name": "Google AI Pro",
+    "free_tier": true,
+    "notes": "Paid access is bundled with Google One AI plans; verify current naming and price before publishing."
+  },
+  "features": [
+    "Deep Google Workspace and Search integration",
+    "Multimodal input (images, audio, video)",
+    "Deep Research report generation",
+    "Works across Google apps on Android"
+  ],
+  "use_cases": ["Research with Search grounding", "Writing inside Google Docs and Gmail", "Multimodal analysis", "Android-first daily assistance"],
+  "platforms": [
+    { "os": "web", "supported": true, "method": "web-app", "notes": null },
+    { "os": "android", "supported": true, "method": "native", "notes": null },
+    { "os": "ios", "supported": true, "method": "native", "notes": null }
+  ],
+  "integrations": ["Google Workspace", "Android system integration", "Vertex AI", "Chrome"],
+  "api_available": true,
+  "ratings": { "g2": null, "capterra": null, "source_verified_date": null },
+  "affiliate": {
+    "has_program": false,
+    "network": null,
+    "commission_note": "No affiliate program at data-entry time - verify. Monetize Gemini pages with display ads and alternatives routing.",
+    "link": null
+  },
+  "logo": null,
+  "sources": ["https://gemini.google.com/", "https://ai.google.dev/", "https://one.google.com/about/ai-plans/"],
+  "last_verified": "2026-12-03"
+}

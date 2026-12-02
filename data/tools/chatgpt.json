@@ -1,0 +1,44 @@
+{
+  "id": "openai-chatgpt",
+  "name": "ChatGPT",
+  "slug": "chatgpt",
+  "vendor": "OpenAI",
+  "category": "chatbot",
+  "tagline": "OpenAI's general-purpose AI assistant for chat, coding, document analysis and image generation.",
+  "description": "ChatGPT is OpenAI's general-purpose assistant. It handles conversation, coding help, file and image analysis, and connects to a broad ecosystem of custom GPTs, integrations and desktop/mobile apps.",
+  "website": "https://chatgpt.com",
+  "pricing": {
+    "model": "freemium",
+    "entry_price_usd": 20,
+    "entry_plan_name": "Plus",
+    "free_tier": true,
+    "notes": "Paid tiers unlock newer models and higher limits. Verify current pricing before publishing - OpenAI changes plans frequently."
+  },
+  "features": [
+    "Multimodal chat: text, voice, images and files",
+    "Code execution and data analysis sandbox",
+    "Custom GPTs and Projects",
+    "Web search and image generation",
+    "Full API access for builders"
+  ],
+  "use_cases": ["Drafting and editing", "Coding help and debugging", "Document and data analysis", "Learning and tutoring"],
+  "platforms": [
+    { "os": "web", "supported": true, "method": "web-app", "notes": null },
+    { "os": "ios", "supported": true, "method": "native", "notes": null },
+    { "os": "android", "supported": true, "method": "native", "notes": null },
+    { "os": "macos", "supported": true, "method": "native", "native_apple_silicon": true, "min_version": "macOS 14+", "notes": "Desktop app; launched on Apple Silicon first - verify Intel support before publishing." },
+    { "os": "windows", "supported": true, "method": "native", "notes": null }
+  ],
+  "integrations": ["Zapier", "Google Drive", "Custom GPT actions", "Desktop companion apps"],
+  "api_available": true,
+  "ratings": { "g2": 4.7, "capterra": null, "source_verified_date": "2026-12-03" },
+  "affiliate": {
+    "has_program": false,
+    "network": null,
+    "commission_note": "No official affiliate program at data-entry time. Monetize ChatGPT pages with display ads and route switchers to affiliate-bearing alternatives.",
+    "link": null
+  },
+  "logo": null,
+  "sources": ["https://chatgpt.com/", "https://openai.com/chatgpt/pricing/", "https://help.openai.com/"],
+  "last_verified": "2026-12-03"
+}
