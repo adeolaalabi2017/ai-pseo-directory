@@ -1,0 +1,117 @@
+---
+/**
+ * templates/alternatives-page.astro
+ *
+ * Copy to src/pages/alternatives/[slug].astro in your Astro project.
+ * Renders one "Best [Tool] Alternatives" page: the tool record supplies base
+ * facts; the alternatives overlay supplies the curated ranking.
+ */
+import Layout from '../layouts/Layout.astro';
+
+const toolModules = import.meta.glob('/data/tools/*.json', { eager: true });
+const altModules = import.meta.glob('/data/alternatives/*.json', { eager: true });
+
+const tools = {};
+for (const mod of Object.values(toolModules)) {
+  const t = mod.default ?? mod;
+  tools[t.slug] = t;
+}
+
+export async function getStaticPaths() {
+  const pages = Object.values(altModules).map((m) => m.default ?? m);
+  return pages
+    .filter((p) => p.status === 'published' && tools[p.tool])
+    .map((p) => ({
+      params: { slug: p.id },
+      props: { page: p, tool: tools[p.tool] },
+    }));
+}
+
+const { page, tool } = Astro.props;
+const title = `Best ${tool.name} Alternatives in 2026 (Tested)`;
+const description = page.intro.slice(0, 155);
+const price = (n) => (n == null ? 'Free / varies' : `$${n}/mo`);
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: title,
+    itemListElement: page.ranked_alternatives.map((r) => ({
+      '@type': 'ListItem',
+      position: r.rank,
+      name: tools[r.tool]?.name ?? r.tool,
+      url: `/tools/${r.tool}/`,
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: page.faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<Layout title={title} description={description}>
+  <article class="alts-page">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> &gt; <a href="/alternatives/">Alternatives</a> &gt; <span>{tool.name}</span>
+    </nav>
+
+    <h1>Best {tool.name} Alternatives in 2026 (Tested)</h1>
+    <p class="freshness">
+      Data last verified <time datetime={page.last_verified}>{page.last_verified}</time>.
+    </p>
+
+    <p class="intro">{page.intro}</p>
+
+    <section>
+      <h2>How we chose</h2>
+      <ul>
+        {page.selection_criteria.map((s) => <li><strong>{s.criterion}:</strong> {s.why}</li>)}
+      </ul>
+    </section>
+
+    <section>
+      <h2>The alternatives, ranked</h2>
+      {page.ranked_alternatives.map((r) => (
+        <div class="alt-card">
+          <h3>#{r.rank} · {tools[r.tool]?.name ?? r.tool}</h3>
+          <p class="best-for"><strong>Best for:</strong> {r.best_for}</p>
+          <p>{r.key_differentiator}</p>
+          <p class="pricing">From {price(r.pricing_from_usd)}</p>
+          <a href={tools[r.tool]?.website ?? '#'} rel="sponsored nofollow noopener" target="_blank">
+            Visit {tools[r.tool]?.name ?? r.tool}
+          </a>
+        </div>
+      ))}
+    </section>
+
+    <section>
+      <h2>FAQ</h2>
+      {page.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+    </section>
+
+    <section class="related">
+      <h2>Direct comparisons</h2>
+      <ul>
+        {page.related.map((slug) => <li><a href={`/compare/${slug}/`}>{slug.replaceAll('-', ' ')}</a></li>)}
+      </ul>
+    </section>
+
+    <footer class="sources">
+      <h2>Sources</h2>
+      <ul>
+        {page.ranked_alternatives
+          .flatMap((r) => tools[r.tool]?.sources ?? [])
+          .map((s) => <li><a href={s} rel="nofollow noopener" target="_blank">{s}</a></li>)}
+      </ul>
+    </footer>
+  </article>
+
+  <script type="application/ld+json" set:html={JSON.stringify(structuredData)} is:inline />
+</Layout>
