@@ -1,0 +1,82 @@
+{
+  "id": "chatgpt-vs-claude",
+  "tool_a": "chatgpt",
+  "tool_b": "claude",
+  "status": "published",
+  "verdict": {
+    "summary": "ChatGPT is the better all-rounder if you want one assistant for images, web search, voice and a huge third-party ecosystem. Claude wins when the job is mostly text: long documents, careful writing and code review. Many teams run both and pick per task rather than switching outright.",
+    "pick_a_if": [
+      "You need image generation, voice and web search in one subscription",
+      "You rely on custom GPTs or a broad plugin ecosystem",
+      "You want the largest community and tutorial coverage"
+    ],
+    "pick_b_if": [
+      "Your work centers on long documents and nuanced writing",
+      "You want conservative, well-structured code review",
+      "You prefer Anthropic's interface simplicity and Projects"
+    ],
+    "score_a": 8.4,
+    "score_b": 8.6
+  },
+  "dimensions": [
+    {
+      "name": "Writing quality and tone control",
+      "winner": "b",
+      "note": "Claude tends to hold tone and structure over long pieces with less prompt correction; ChatGPT is more flexible but needs steering.",
+      "value_a": "Flexible, needs steering",
+      "value_b": "Consistent on long drafts"
+    },
+    {
+      "name": "Long-document analysis",
+      "winner": "b",
+      "note": "Claude's long-context handling makes it the default for pasting large briefs, contracts or codebases; verify current limits at review time.",
+      "value_a": "Large, tiered by plan",
+      "value_b": "Large, strong recall"
+    },
+    {
+      "name": "Coding assistance",
+      "winner": "tie",
+      "note": "Both are top-tier. Test on your own stack - results swing by language, framework and model version.",
+      "value_a": "ChatGPT plus Codex tooling",
+      "value_b": "Claude Code CLI"
+    },
+    {
+      "name": "Images and voice",
+      "winner": "a",
+      "note": "ChatGPT generates images and holds voice conversations natively; Claude focuses on text and analysis.",
+      "value_a": "Native",
+      "value_b": "Not offered"
+    },
+    {
+      "name": "Ecosystem and integrations",
+      "winner": "a",
+      "note": "Custom GPTs, Zapier breadth and desktop apps give ChatGPT more surface area; Claude answers with MCP connectors and Projects.",
+      "value_a": "Largest",
+      "value_b": "Growing via MCP"
+    },
+    {
+      "name": "Price for equivalent access",
+      "winner": "tie",
+      "note": "Entry paid tiers have sat around the same mark; confirm current pricing before publishing - this changes often.",
+      "value_a": "Plus, ~$20/mo",
+      "value_b": "Pro, ~$20/mo"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is Claude better than ChatGPT for coding?",
+      "a": "Both are excellent and version changes shift the lead regularly. Claude Code suits terminal-first workflows on existing repos, while ChatGPT pairs strong models with a broader tool ecosystem. Test both on a real ticket from your backlog before committing."
+    },
+    {
+      "q": "Can I use ChatGPT and Claude together?",
+      "a": "Yes, and many professionals do: drafts and analysis in Claude, multimodal and browsing tasks in ChatGPT. Subscriptions are separate, so the cost is roughly doubled unless you stay on free tiers."
+    },
+    {
+      "q": "Which one handles long PDFs better?",
+      "a": "Claude is generally the safer pick for very long documents thanks to its long-context design, but check each product's current upload limits and test recall on your own document before relying on it."
+    }
+  ],
+  "related": ["chatgpt-vs-gemini", "claude-vs-gemini", "chatgpt-alternatives", "claude-alternatives"],
+  "enrichment_sources": ["https://help.openai.com/", "https://docs.claude.com/"],
+  "last_verified": "2026-12-03"
+}

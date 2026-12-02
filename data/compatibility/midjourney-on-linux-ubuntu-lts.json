@@ -1,0 +1,27 @@
+{
+  "id": "midjourney-on-linux-ubuntu-lts",
+  "tool": "midjourney",
+  "platform_key": "linux-ubuntu-lts",
+  "support": "yes",
+  "method": "web-app",
+  "min_requirements": {
+    "os_version": "Ubuntu 22.04 LTS or newer",
+    "chip": "Any modern x86_64 or ARM64 machine",
+    "ram_gb": 4,
+    "gpu": "Not required - rendering runs server-side",
+    "notes": "Any evergreen browser (Firefox, Chromium) works; the generation workload happens on Midjourney's servers."
+  },
+  "install_steps": [
+    "Create or sign in to a Midjourney subscription account",
+    "Open midjourney.com in Firefox or Chromium on Ubuntu",
+    "Use the web editor to generate, organize and download images",
+    "Optionally keep the Discord web client open for community workflows"
+  ],
+  "limitations": [
+    "There is no native Linux desktop client",
+    "Generation runs on Midjourney's servers, so local GPU specs are irrelevant",
+    "Some desktop integrations (drag-and-drop, notifications) vary by browser"
+  ],
+  "sources": ["https://docs.midjourney.com/"],
+  "last_verified": "2026-12-03"
+}

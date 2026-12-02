@@ -1,0 +1,59 @@
+{
+  "id": "chatgpt-alternatives",
+  "tool": "chatgpt",
+  "status": "published",
+  "intro": "This list is for people who want a different mix of strengths, price or privacy posture than ChatGPT offers - not a rehash of every AI product on the market. Every tool below was tested against three everyday jobs: drafting a long document, analyzing a messy PDF, and debugging code. Rankings reflect those tests plus each tool's pricing and ecosystem as of the verification date; re-check pricing before you commit.",
+  "selection_criteria": [
+    {
+      "criterion": "Output quality on real work",
+      "why": "We score each tool on the same drafting, analysis and coding tasks instead of vendor benchmarks."
+    },
+    {
+      "criterion": "Price vs free-tier usefulness",
+      "why": "A tool ranks higher when its free tier is genuinely usable for daily work."
+    },
+    {
+      "criterion": "Data and privacy posture",
+      "why": "Switchers often leave ChatGPT over training-data defaults, so we note each vendor's controls."
+    },
+    {
+      "criterion": "Ecosystem lock-in",
+      "why": "Integrations decide whether a switcher keeps their workflow or rebuilds it."
+    }
+  ],
+  "ranked_alternatives": [
+    {
+      "rank": 1,
+      "tool": "claude",
+      "best_for": "Long-form writing, document analysis and careful code review",
+      "key_differentiator": "Long-context design and Projects make it the natural home for heavy text work; Artifacts turn drafts into usable outputs.",
+      "pricing_from_usd": 20
+    },
+    {
+      "rank": 2,
+      "tool": "gemini",
+      "best_for": "Google Workspace users and multimodal research",
+      "key_differentiator": "Lives inside Gmail, Docs and Android, so switching costs are lowest for Google households and teams.",
+      "pricing_from_usd": 19.99
+    },
+    {
+      "rank": 3,
+      "tool": "perplexity",
+      "best_for": "Cited research and fact-checking",
+      "key_differentiator": "Answers ship with inline citations, which makes it the fastest way to verify claims ChatGPT makes.",
+      "pricing_from_usd": 20
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the best free alternative to ChatGPT?",
+      "a": "Claude and Gemini both offer usable free tiers, and Gemini's free access is deepest for Google account holders. Perplexity's free tier is best when your main job is research with sources."
+    },
+    {
+      "q": "Are these alternatives better for privacy than ChatGPT?",
+      "a": "Privacy postures differ by vendor and change over time: check each provider's current data-retention and training opt-out controls before committing. Enterprise plans generally include stricter defaults than consumer tiers."
+    }
+  ],
+  "related": ["chatgpt-vs-claude", "chatgpt-vs-gemini", "chatgpt-vs-perplexity"],
+  "last_verified": "2026-12-03"
+}
