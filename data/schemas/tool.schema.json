@@ -1,0 +1,75 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "tool.schema.json",
+  "title": "AI Tool Record (single source of truth)",
+  "description": "One file per tool in /data/tools/. Every page type is projected from these records. Fields marked 'verify' remind editors to re-check volatile facts before publishing.",
+  "type": "object",
+  "required": ["id", "name", "slug", "vendor", "category", "tagline", "website", "pricing", "platforms", "last_verified", "sources"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "description": "Stable internal id, e.g. 'openai-chatgpt'." },
+    "name": { "type": "string", "maxLength": 60 },
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "vendor": { "type": "string" },
+    "category": {
+      "type": "string",
+      "enum": ["chatbot", "ai-assistant", "ai-search", "image-generation", "video-generation", "audio-generation", "writing-assistant", "coding-assistant", "design", "productivity", "agent", "other"]
+    },
+    "tagline": { "type": "string", "maxLength": 160, "description": "Meta-description fallback and table cells." },
+    "description": { "type": "string", "minLength": 80 },
+    "website": { "type": "string", "format": "uri" },
+    "pricing": {
+      "type": "object",
+      "required": ["model", "free_tier"],
+      "properties": {
+        "model": { "enum": ["free", "freemium", "subscription", "usage-based", "one-time"] },
+        "entry_price_usd": { "type": ["number", "null"], "description": "Cheapest paid monthly plan in USD; null if free-only." },
+        "entry_plan_name": { "type": ["string", "null"] },
+        "free_tier": { "type": "boolean" },
+        "notes": { "type": ["string", "null"], "description": "Always include 'verify before publishing' context for volatile prices." }
+      }
+    },
+    "features": { "type": "array", "items": { "type": "string" }, "minItems": 3 },
+    "use_cases": { "type": "array", "items": { "type": "string" }, "minItems": 2 },
+    "platforms": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["os", "supported"],
+        "properties": {
+          "os": { "type": "string", "description": "web | ios | android | macos | windows | linux | ipados | discord" },
+          "supported": { "type": "boolean" },
+          "method": { "enum": ["native", "web-app", "rosetta-2", "emulation", "container", "api-only", null] },
+          "native_apple_silicon": { "type": ["boolean", "null"] },
+          "min_version": { "type": ["string", "null"] },
+          "notes": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "integrations": { "type": "array", "items": { "type": "string" } },
+    "api_available": { "type": "boolean" },
+    "ratings": {
+      "type": "object",
+      "description": "Only store ratings you can cite from public listing pages. null when not verified.",
+      "properties": {
+        "g2": { "type": ["number", "null"], "minimum": 0, "maximum": 5 },
+        "capterra": { "type": ["number", "null"], "minimum": 0, "maximum": 5 },
+        "source_verified_date": { "type": ["string", "null"], "format": "date" }
+      }
+    },
+    "affiliate": {
+      "type": "object",
+      "required": ["has_program"],
+      "properties": {
+        "has_program": { "type": "boolean" },
+        "network": { "type": ["string", "null"], "description": "e.g. PartnerStack, in-house, Impact" },
+        "commission_note": { "type": ["string", "null"], "description": "Structure only; always mark rates as 'verify current terms'." },
+        "link": { "type": ["string", "null"], "format": "uri", "description": "Partner signup URL - never the tracked customer link." }
+      }
+    },
+    "logo": { "type": ["string", "null"] },
+    "sources": { "type": "array", "minItems": 1, "items": { "type": "string", "format": "uri" }, "description": "Official pages used to verify this record (pricing page, docs, release notes)." },
+    "last_verified": { "type": "string", "format": "date" }
+  }
+}

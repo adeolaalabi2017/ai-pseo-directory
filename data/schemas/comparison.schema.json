@@ -1,0 +1,60 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "comparison.schema.json",
+  "title": "VS Page Record (editorial overlay)",
+  "description": "One file per planned/published [Tool A] vs [Tool B] page in /data/comparisons/. Base facts come from tool records; this overlay adds human judgment. A page is generated only when status = published.",
+  "type": "object",
+  "required": ["id", "tool_a", "tool_b", "status", "verdict", "dimensions", "faq", "last_verified"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*-vs-[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Also the URL slug, e.g. chatgpt-vs-claude. Alphabetical order convention to avoid duplicate pages."
+    },
+    "tool_a": { "type": "string", "description": "Tool slug; must exist in /data/tools/." },
+    "tool_b": { "type": "string" },
+    "status": { "enum": ["draft", "published", "paused"], "description": "draft = overlay incomplete, page NOT generated. paused = generated but noindexed." },
+    "verdict": {
+      "type": "object",
+      "required": ["summary", "pick_a_if", "pick_b_if"],
+      "properties": {
+        "summary": { "type": "string", "minLength": 120, "description": "Quality gate: the honest, specific answer to 'which should I use?'" },
+        "pick_a_if": { "type": "array", "minItems": 2, "items": { "type": "string" } },
+        "pick_b_if": { "type": "array", "minItems": 2, "items": { "type": "string" } },
+        "score_a": { "type": ["number", "null"], "minimum": 0, "maximum": 10 },
+        "score_b": { "type": ["number", "null"], "minimum": 0, "maximum": 10 }
+      }
+    },
+    "dimensions": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["name", "winner", "note"],
+        "properties": {
+          "name": { "type": "string" },
+          "winner": { "enum": ["a", "b", "tie"] },
+          "note": { "type": "string", "minLength": 40, "description": "Quality gate: human-readable justification, not a keyword stub." },
+          "value_a": { "type": ["string", "null"] },
+          "value_b": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "faq": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["q", "a"],
+        "properties": {
+          "q": { "type": "string", "minLength": 15 },
+          "a": { "type": "string", "minLength": 50 }
+        }
+      }
+    },
+    "related": { "type": "array", "items": { "type": "string" }, "description": "Slugs of sibling VS pages and the tools' alternatives pages for the internal-link mesh." },
+    "enrichment_sources": { "type": "array", "items": { "type": "string", "format": "uri" }, "description": "Where the editorial judgments came from (docs, changelogs, hands-on testing notes)." },
+    "last_verified": { "type": "string", "format": "date" }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "compatibility.schema.json",
+  "title": "Compatibility Record",
+  "description": "One file per planned/published 'Does [Tool] run on [OS/chip]?' page in /data/compatibility/. id format: {tool-slug}-on-{platform-key}, where platform-key must exist in /data/platforms.json.",
+  "type": "object",
+  "required": ["id", "tool", "platform_key", "support", "method", "last_verified"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*-on-[a-z0-9]+(-[a-z0-9]+)*$" },
+    "tool": { "type": "string", "description": "Tool slug; must exist in /data/tools/." },
+    "platform_key": { "type": "string", "description": "Must match a key in /data/platforms.json." },
+    "support": { "enum": ["yes", "no", "partial", "unverified"], "description": "unverified = candidate page; do not publish until resolved." },
+    "method": { "enum": ["native", "web-app", "rosetta-2", "emulation", "container", "api-only"] },
+    "min_requirements": {
+      "type": "object",
+      "properties": {
+        "os_version": { "type": ["string", "null"] },
+        "chip": { "type": ["string", "null"] },
+        "ram_gb": { "type": ["number", "null"] },
+        "gpu": { "type": ["string", "null"] },
+        "notes": { "type": ["string", "null"] }
+      }
+    },
+    "install_steps": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "limitations": { "type": "array", "items": { "type": "string" } },
+    "alternatives_if_no": { "type": "array", "items": { "type": "string" }, "description": "Workarounds when support = no/partial: web app, API usage, similar tools." },
+    "sources": { "type": "array", "minItems": 1, "items": { "type": "string", "format": "uri" } },
+    "last_verified": { "type": "string", "format": "date" }
+  }
+}

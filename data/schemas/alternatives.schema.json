@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "alternatives.schema.json",
+  "title": "Alternatives Page Record (editorial overlay)",
+  "description": "One file per '[Tool] alternatives' page in /data/alternatives/. The ranked list must reflect human curation; order is editorial, not alphabetical.",
+  "type": "object",
+  "required": ["id", "tool", "status", "intro", "selection_criteria", "ranked_alternatives", "faq", "last_verified"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*-alternatives$" },
+    "tool": { "type": "string", "description": "Slug of the tool people are looking to replace." },
+    "status": { "enum": ["draft", "published", "paused"] },
+    "intro": { "type": "string", "minLength": 150, "description": "Quality gate: who this list is for and how it was curated. No keyword stuffing." },
+    "selection_criteria": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["criterion", "why"],
+        "properties": {
+          "criterion": { "type": "string" },
+          "why": { "type": "string", "minLength": 30 }
+        }
+      }
+    },
+    "ranked_alternatives": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["rank", "tool", "best_for", "key_differentiator"],
+        "properties": {
+          "rank": { "type": "integer", "minimum": 1 },
+          "tool": { "type": "string", "description": "Tool slug; must exist in /data/tools/ (add the tool if missing)." },
+          "best_for": { "type": "string", "minLength": 20 },
+          "key_differentiator": { "type": "string", "minLength": 40 },
+          "pricing_from_usd": { "type": ["number", "null"] }
+        }
+      }
+    },
+    "faq": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["q", "a"],
+        "properties": {
+          "q": { "type": "string", "minLength": 15 },
+          "a": { "type": "string", "minLength": 50 }
+        }
+      }
+    },
+    "related": { "type": "array", "items": { "type": "string" } },
+    "last_verified": { "type": "string", "format": "date" }
+  }
+}

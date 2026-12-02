@@ -1,0 +1,17 @@
+{
+  "description": "Canonical platform registry. Compatibility pages are generated as tool x platform cross joins where compat_pages = true. Add new keys here; never invent platform keys ad hoc in tool records.",
+  "version": "2026-12-03",
+  "platforms": [
+    { "key": "web-browser", "label": "Web browser", "type": "web", "compat_pages": true, "note": "Any modern evergreen browser" },
+    { "key": "macos-apple-silicon", "label": "macOS (Apple Silicon)", "type": "desktop", "chip": "arm64", "compat_pages": true },
+    { "key": "macos-intel", "label": "macOS (Intel)", "type": "desktop", "chip": "x86_64", "compat_pages": true },
+    { "key": "windows-11-x64", "label": "Windows 11 (x64)", "type": "desktop", "chip": "x86_64", "compat_pages": true },
+    { "key": "windows-11-arm", "label": "Windows 11 (ARM)", "type": "desktop", "chip": "arm64", "compat_pages": true },
+    { "key": "linux-ubuntu-lts", "label": "Linux (Ubuntu LTS)", "type": "desktop", "chip": "x86_64 / arm64", "compat_pages": true },
+    { "key": "chromeos", "label": "ChromeOS", "type": "desktop", "compat_pages": true },
+    { "key": "ios", "label": "iOS / iPhone", "type": "mobile", "compat_pages": false, "note": "Covered on the tool hub page instead of dedicated pages" },
+    { "key": "ipados", "label": "iPadOS", "type": "mobile", "compat_pages": false },
+    { "key": "android", "label": "Android", "type": "mobile", "compat_pages": false },
+    { "key": "nvidia-cuda-gpu", "label": "NVIDIA GPU (CUDA)", "type": "hardware", "compat_pages": true, "note": "Relevant for self-hosted / local AI tools" }
+  ]
+}
